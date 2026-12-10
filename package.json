@@ -1,6 +1,6 @@
 {
   "name": "rechner",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Umrechner, Elektro- und Kostenrechner im Browser",
   "scripts": {
     "dev": "vite",

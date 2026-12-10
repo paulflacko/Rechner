@@ -1,6 +1,6 @@
 import './base.css';
 import './app.css';
-import { tools, search, sortCategories, GROUP_CALC, GROUP_UNITS, type Tool } from './registry';
+import { tools, search, sortCategories, ELECTRICAL_CATEGORIES, GROUP_CALC, GROUP_UNITS, type Tool } from './registry';
 import { todayIso } from './calc/datetime';
 import { metaFor, catSlug } from './categories';
 import { findQuantity } from './units/quantities';
@@ -317,7 +317,7 @@ function renderCalculator(calc: Calculator) {
             });
             field = d;
           } else if (inp.kind === 'list') {
-            const t = h('textarea', { id, value: raw[inp.key], rows: 2 });
+            const t = inp.single ? h('input', { id, type: 'text', value: raw[inp.key], autocomplete: 'off', placeholder: inp.placeholder ?? '' }) : h('textarea', { id, value: raw[inp.key], rows: 2 });
             t.addEventListener('input', () => {
               raw[inp.key] = t.value;
               compute();
@@ -381,7 +381,7 @@ function renderCalculator(calc: Calculator) {
         h('h2', {}, 'Ergebnis'),
         out,
         calc.formula ? h('details', { class: 'formula' }, h('summary', {}, 'Formel'), h('code', {}, calc.formula)) : null,
-        h('p', { class: 'disclaimer' }, calc.category === 'Elektrotechnik' ? 'Hilfsmittel ohne Gewähr – ersetzt keine Normen (z. B. DIN VDE) und keine Fachplanung.' : 'Hilfsmittel ohne Gewähr – ersetzt keine fachliche, steuerliche oder rechtliche Beratung.'),
+        h('p', { class: 'disclaimer' }, ELECTRICAL_CATEGORIES.includes(calc.category) ? 'Hilfsmittel ohne Gewähr – ersetzt keine Normen (z. B. DIN VDE) und keine Fachplanung.' : 'Hilfsmittel ohne Gewähr – ersetzt keine fachliche, steuerliche oder rechtliche Beratung.'),
       ),
     ),
   );

@@ -1,6 +1,10 @@
 import { CalcError, num, optNum, positive, type Calculator, type Inputs } from './types';
 
-export const CAT_ELEC = 'Elektrotechnik';
+// Kategorien liegen in electrical2.ts – hier als Text, um Kreisimporte zu vermeiden
+const CAT_EL_BASE = 'Elektrotechnik Grundlagen';
+const CAT_EL_INST = 'Elektroinstallation';
+const CAT_EL_PV = 'Photovoltaik & Akkus';
+
 
 const SQRT3 = Math.sqrt(3);
 
@@ -38,7 +42,7 @@ export function parseResistorList(raw: string): number[] {
 export const ohm: Calculator = {
   id: 'ohm',
   label: 'Ohmsches Gesetz & Leistung',
-  category: CAT_ELEC,
+  category: CAT_EL_BASE,
   description: 'Zwei beliebige Werte eingeben – die anderen beiden werden berechnet (Gleichstrom bzw. ohmsche Last).',
   keywords: ['ohm', 'u = r · i', 'urip', 'spannung', 'strom', 'widerstand', 'leistung', 'watt'],
   formula: 'U = R · I    P = U · I = I² · R = U² / R',
@@ -90,7 +94,7 @@ export const ohm: Calculator = {
 export const power: Calculator = {
   id: 'leistung-strom',
   label: 'Leistung & Strom (DC, 1~, 3~)',
-  category: CAT_ELEC,
+  category: CAT_EL_BASE,
   description: 'Aus Strom die Leistung berechnen – oder aus der Leistung den Strom. Für Wechsel- und Drehstrom mit Leistungsfaktor cos φ.',
   keywords: ['drehstrom', 'wechselstrom', 'scheinleistung', 'blindleistung', 'wirkleistung', 'cos phi', 'leistungsfaktor', 'nennstrom'],
   formula: 'DC: P = U·I    1~: P = U·I·cos φ    3~: P = √3·U·I·cos φ',
@@ -130,7 +134,7 @@ export const power: Calculator = {
 export const voltageDrop: Calculator = {
   id: 'spannungsfall',
   label: 'Spannungsfall',
-  category: CAT_ELEC,
+  category: CAT_EL_INST,
   description: 'Spannungsfall einer Leitung (einfache Länge) für Gleich-, Wechsel- und Drehstrom – ohne induktiven Anteil.',
   keywords: ['spannungsabfall', 'delta u', 'leitungslänge', 'querschnitt', 'kabel', 'leitung', 'verlustleistung'],
   formula: 'DC/1~: ΔU = 2·L·I·cos φ / (κ·A)    3~: ΔU = √3·L·I·cos φ / (κ·A)',
@@ -189,7 +193,7 @@ export const voltageDrop: Calculator = {
 export const resistors: Calculator = {
   id: 'widerstaende',
   label: 'Widerstände in Reihe & parallel',
-  category: CAT_ELEC,
+  category: CAT_EL_BASE,
   description: 'Gesamtwiderstand mehrerer Widerstände. Werte mit Leerzeichen oder Semikolon trennen, z. B. „4,7k; 10k 470“.',
   keywords: ['reihenschaltung', 'parallelschaltung', 'ersatzwiderstand', 'gesamtwiderstand'],
   formula: 'Reihe: R = R₁ + R₂ + …    Parallel: 1/R = 1/R₁ + 1/R₂ + …',
@@ -213,7 +217,7 @@ export const resistors: Calculator = {
 export const battery: Calculator = {
   id: 'akku',
   label: 'Akku: Ah ↔ Wh',
-  category: CAT_ELEC,
+  category: CAT_EL_PV,
   description: 'Umrechnung zwischen Ladung (Ah/mAh) und Energie (Wh) über die Nennspannung. Eins von beiden eingeben.',
   keywords: ['akku', 'batterie', 'powerbank', 'mah', 'wh', 'kapazität', 'energie'],
   formula: 'E = U · Q',

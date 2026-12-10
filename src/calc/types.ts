@@ -24,6 +24,8 @@ export interface CalcInput {
   hint?: string;
   /** Bei kind 'list': Text in Zahlen zerlegen (Standard: durch Leerzeichen/Semikolon getrennte Zahlen) */
   parseList?: (raw: string) => number[];
+  /** Bei kind 'list': einzeiliges Eingabefeld statt Textbereich (z. B. für „4,7k“) */
+  single?: boolean;
   /** Nur anzeigen, wenn die Bedingung erfüllt ist */
   showIf?: (v: Inputs) => boolean;
 }

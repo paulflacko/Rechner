@@ -74,19 +74,21 @@ Legende: `[x]` erledigt · `[ ]` offen · 🚧 in Arbeit
 - [x] Datum plus/minus Tage, Wochen, Monate
 - [x] Alter & Wochentag
 
-## v0.3 – Elektrotechnik ausbauen
+## v0.3 – Elektrotechnik ausbauen (Issue #6) ✅
 - [x] Startseite mit großen Kategorie-Kacheln, eigene Seite je Kategorie, „Zurück“ führt zur Kategorie
-- [ ] Wechselstrom: Impedanz, Resonanz, Blindleistungskompensation
-- [ ] Drehstrom: Stern/Dreieck, Strangwerte
-- [ ] Leitungen: Mindestquerschnitt nach Spannungsfall, max. Länge bei ΔU, Leitungswiderstand
-- [ ] Schutzmaßnahmen: Abschaltbedingung (Zs ↔ Sicherung/Charakteristik), Kurzschlussstrom
-- [ ] Motoren: Nennstrom, Drehzahl/Polpaare/Schlupf, Wirkungsgrad, Anlaufstrom
-- [ ] Transformator: Übersetzung, Nennströme, uk
-- [ ] Bauteile: Widerstands-Farbcode, SMD-Code, Kondensator-Code, E-Reihen (nächster Normwert)
-- [ ] LED-Vorwiderstand, Spannungsteiler, Kondensatoren/Spulen in Reihe/parallel, RC-Zeitkonstante
-- [ ] Akkus/USV: Laufzeit, Ladezeit, Zellverschaltung
-- [ ] Beleuchtung: Leuchtenanzahl (Wirkungsgradverfahren), lx ↔ lm
-- [ ] **Photovoltaik & Speicher:** Strangauslegung (Voc bei Kälte), Ertragsschätzung, Balkonkraftwerk-Amortisation, Eigenverbrauch, Speichergröße
+- [x] Elektrotechnik aufgeteilt in 5 Kategorien: Elektroinstallation · Grundlagen · Elektronik & Bauteile · Motoren & Transformatoren · Photovoltaik & Akkus
+- [x] Wechselstrom: Blindwiderstände, Impedanz, Resonanz, Blindleistungskompensation
+- [x] Drehstrom: Stern/Dreieck, Strangwerte
+- [x] Leitungen: Mindestquerschnitt nach Spannungsfall (mit Normquerschnitt), max. Länge bei ΔU
+- [x] Schutzmaßnahmen: Abschaltbedingung LS-Schalter B/C/D (gemessen mit ⅔-Regel oder berechnet), Kurzschlussstrom
+- [x] Motoren: Nennstrom, Drehzahl/Polpaare/Schlupf, Drehmoment, Anlaufstrom direkt/Stern-Dreieck
+- [x] Transformator: Übersetzung, Nennströme, Ik über uk
+- [x] Bauteile: Widerstands-Farbcode (4/5/6 Ringe), SMD-Code inkl. EIA-96, Kondensator-Code, E-Reihen (E6/E12/E24/E96)
+- [x] LED-Vorwiderstand, Spannungsteiler (auch belastet), Kondensatoren/Spulen in Reihe/parallel, RC-Glied
+- [x] Akkus: Laufzeit & Ladezeit
+- [x] Beleuchtung: Leuchtenanzahl (Wirkungsgradverfahren)
+- [x] Photovoltaik: Strangauslegung (Voc bei Kälte, Vmpp bei Hitze), Ertrag & Amortisation (auch Balkonkraftwerk)
+- [ ] Später: Zellverschaltung von Akkupacks, Speichergröße für PV, Schmelzsicherungen (gG) bei der Abschaltbedingung
 
 ## v0.4 – Haushalt, Energie & Mobilität
 - [ ] Stromkosten pro Gerät, Standby-Kosten, Tarifvergleich
@@ -152,3 +154,4 @@ Legende: `[x]` erledigt · `[ ]` offen · 🚧 in Arbeit
 - 2026-12-10: Roadmap um Alltags-, Geld- und Wissenskategorien erweitert und neu sortiert (v0.2 = Finanzen, Alltag, Datum & Zeit).
 - 2026-12-10: v0.2 umgesetzt (PR zu Issue #3): 23 neue Rechner in 6 neuen Kategorien, Datum-/Uhrzeit-Eingaben, Text- und Tabellenergebnisse, Kategorie-Navigation, 67 Tests.
 - 2026-12-10: Startseite auf große Kategorie-Kacheln umgestellt (Kategorie → Werkzeuge → zurück).
+- 2026-12-10: v0.3 umgesetzt (PR zu Issue #6): 19 neue Elektro-Rechner in 5 Elektro-Kategorien, 90 Tests.
