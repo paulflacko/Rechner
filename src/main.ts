@@ -1,10 +1,11 @@
 import './base.css';
 import './app.css';
-import { tools, search, GROUP_CALC, GROUP_UNITS, type Tool } from './registry';
+import { tools, search, sortCategories, GROUP_CALC, GROUP_UNITS, type Tool } from './registry';
+import { todayIso } from './calc/datetime';
 import { findQuantity } from './units/quantities';
 import { convertAll, findUnit, toBase } from './units/convert';
 import { parseNum, fmt, fmtFixed } from './format';
-import { CalcError, type Calculator, type Inputs } from './calc/types';
+import { CalcError, type Calculator, type CalcTable, type Inputs } from './calc/types';
 import type { Quantity } from './units/types';
 
 const app = document.getElementById('app')!;
@@ -68,7 +69,23 @@ function favButton(id: string): HTMLButtonElement {
   return b;
 }
 
-const fmtResult = (value: number, digits?: number) => (digits !== undefined ? fmtFixed(value, digits) : fmt(value));
+const fmtResult = (value: number | string, digits?: number) =>
+  typeof value === 'string' ? value : digits !== undefined ? fmtFixed(value, digits) : fmt(value);
+
+/** 'today' / 'today+30' / 'today-7' → ISO-Datum */
+function resolveDefault(def: string | undefined, kind?: string): string {
+  if (kind !== 'date' || !def?.startsWith('today')) return def ?? '';
+  const m = /^today([+-]\d+)?$/.exec(def);
+  const d = new Date();
+  if (m?.[1]) d.setDate(d.getDate() + Number(m[1]));
+  return m?.[1] ? `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}` : todayIso();
+}
+
+function renderTable(t: CalcTable): HTMLElement {
+  const head = h('tr', {}, ...t.columns.map((c) => h('th', {}, c.label, c.unit ? h('span', { class: 'th-unit' }, ` (${c.unit})`) : null)));
+  const rows = t.rows.map((r) => h('tr', {}, ...r.map((cell, i) => h('td', { class: typeof cell === 'number' ? 'num' : '' }, fmtResult(cell, t.columns[i]?.digits)))));
+  return h('details', { class: 'calc-table', open: t.rows.length <= 12 }, h('summary', {}, t.title), h('div', { class: 'table-wrap' }, h('table', {}, h('thead', {}, head), h('tbody', {}, ...rows))));
+}
 
 // ---------- Startseite ----------
 function toolCard(t: Tool): HTMLElement {
@@ -81,9 +98,21 @@ function toolCard(t: Tool): HTMLElement {
   );
 }
 
+const slug = (s: string) => 'k-' + s.toLowerCase().replace(/[^a-z0-9äöüß]+/g, '-');
+
 function section(title: string, items: Tool[]): HTMLElement | null {
   if (!items.length) return null;
-  return h('section', { class: 'sec' }, h('h2', {}, title), h('div', { class: 'tools' }, ...items.map(toolCard)));
+  return h('section', { class: 'sec', id: slug(title) }, h('h2', {}, title), h('div', { class: 'tools' }, ...items.map(toolCard)));
+}
+
+function categoryNav(): HTMLElement {
+  const groups = [GROUP_CALC, GROUP_UNITS].map((g) => sortCategories([...new Set(tools.filter((t) => t.group === g).map((t) => t.category))]));
+  const chip = (c: string) => {
+    const b = h('button', { type: 'button', class: 'chip' }, c);
+    b.addEventListener('click', () => document.getElementById(slug(c))?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+    return b;
+  };
+  return h('nav', { class: 'chips', 'aria-label': 'Kategorien' }, ...groups.flat().map(chip));
 }
 
 function renderHome(query = '') {
@@ -104,12 +133,13 @@ function renderHome(query = '') {
       list.append(found.length ? section(`${found.length} Treffer`, found)! : h('p', { class: 'hint' }, 'Nichts gefunden.'));
       return;
     }
+    list.append(categoryNav());
     const favs = tools.filter((t) => favorites.has(t.id));
     const sec = section('★ Favoriten', favs);
     if (sec) list.append(sec);
     for (const group of [GROUP_CALC, GROUP_UNITS]) {
       const inGroup = tools.filter((t) => t.group === group);
-      const cats = [...new Set(inGroup.map((t) => t.category))];
+      const cats = sortCategories([...new Set(inGroup.map((t) => t.category))]);
       list.append(h('h2', { class: 'group' }, group));
       for (const c of cats) list.append(section(c, inGroup.filter((t) => t.category === c))!);
     }
@@ -192,7 +222,7 @@ function renderCalculator(calc: Calculator) {
   const raw: Record<string, string> = {};
   const units: Record<string, string> = {};
   for (const inp of calc.inputs) {
-    raw[inp.key] = saved[inp.key] ?? inp.default ?? '';
+    raw[inp.key] = saved[inp.key] ?? resolveDefault(inp.default, inp.kind);
     units[inp.key] = saved[`${inp.key}__unit`] ?? inp.unit ?? '';
   }
 
@@ -203,7 +233,9 @@ function renderCalculator(calc: Calculator) {
     const v: Inputs = {};
     for (const inp of calc.inputs) {
       const r = raw[inp.key];
-      if (inp.kind === 'select') v[inp.key] = r;
+      if (inp.kind === 'select' || inp.kind === 'date' || inp.kind === 'time') {
+        if (r.trim()) v[inp.key] = r;
+      }
       else if (inp.kind === 'list') {
         if (!r.trim()) continue;
         v[inp.key] = inp.parseList ? inp.parseList(r) : r.split(/[;\s]+/).filter(Boolean).map(parseNum);
@@ -232,11 +264,12 @@ function renderCalculator(calc: Calculator) {
               'div',
               { class: `res${r.primary ? ' primary' : ''}` },
               h('div', { class: 'res-label' }, r.label),
-              h('div', { class: 'res-value' }, fmtResult(r.value, r.digits), h('span', { class: 'res-unit' }, ` ${r.unit}`)),
+              h('div', { class: typeof r.value === 'string' ? 'res-value text' : 'res-value' }, fmtResult(r.value, r.digits), r.unit ? h('span', { class: 'res-unit' }, ` ${r.unit}`) : null),
             ),
           ),
         ),
       );
+      if (res.table) out.append(renderTable(res.table));
       for (const w of res.warnings ?? []) out.append(h('div', { class: 'warn', role: 'status' }, '⚠ ', w));
       for (const n of res.notes ?? []) out.append(h('p', { class: 'hint' }, n));
     } catch (e) {
@@ -263,6 +296,13 @@ function renderCalculator(calc: Calculator) {
               compute();
             });
             field = s;
+          } else if (inp.kind === 'date' || inp.kind === 'time') {
+            const d = h('input', { id, type: inp.kind, value: raw[inp.key] });
+            d.addEventListener('input', () => {
+              raw[inp.key] = d.value;
+              compute();
+            });
+            field = d;
           } else if (inp.kind === 'list') {
             const t = h('textarea', { id, value: raw[inp.key], rows: 2 });
             t.addEventListener('input', () => {
@@ -299,7 +339,7 @@ function renderCalculator(calc: Calculator) {
   const reset = h('button', { type: 'button' }, 'Zurücksetzen');
   reset.addEventListener('click', () => {
     for (const inp of calc.inputs) {
-      raw[inp.key] = inp.default ?? '';
+      raw[inp.key] = resolveDefault(inp.default, inp.kind);
       units[inp.key] = inp.unit ?? '';
     }
     drawForm();
@@ -328,7 +368,7 @@ function renderCalculator(calc: Calculator) {
         h('h2', {}, 'Ergebnis'),
         out,
         calc.formula ? h('details', { class: 'formula' }, h('summary', {}, 'Formel'), h('code', {}, calc.formula)) : null,
-        h('p', { class: 'disclaimer' }, 'Hilfsmittel ohne Gewähr – ersetzt keine Normen (z. B. DIN VDE) und keine Fachplanung.'),
+        h('p', { class: 'disclaimer' }, calc.category === 'Elektrotechnik' ? 'Hilfsmittel ohne Gewähr – ersetzt keine Normen (z. B. DIN VDE) und keine Fachplanung.' : 'Hilfsmittel ohne Gewähr – ersetzt keine fachliche, steuerliche oder rechtliche Beratung.'),
       ),
     ),
   );

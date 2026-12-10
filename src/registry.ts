@@ -1,6 +1,9 @@
 // Zentrales Verzeichnis aller Werkzeuge (Umrechner + Rechner) für Startseite und Suche.
 import { quantities } from './units/quantities';
-import { electricalCalculators } from './calc/electrical';
+import { electricalCalculators, CAT_ELEC } from './calc/electrical';
+import { financeCalculators, CAT_INVEST, CAT_LOAN, CAT_TAX } from './calc/finance';
+import { everydayCalculators, CAT_DAILY, CAT_WORK } from './calc/everyday';
+import { dateCalculators, CAT_DATE } from './calc/datetime';
 import type { Calculator } from './calc/types';
 import type { Quantity } from './units/types';
 
@@ -11,7 +14,15 @@ export type Tool =
 export const GROUP_UNITS = 'Umrechner';
 export const GROUP_CALC = 'Rechner';
 
-export const calculators: Calculator[] = [...electricalCalculators];
+export const calculators: Calculator[] = [...electricalCalculators, ...financeCalculators, ...everydayCalculators, ...dateCalculators];
+
+/** Reihenfolge der Rechner-Kategorien auf der Startseite (unbekannte kommen ans Ende). */
+export const CATEGORY_ORDER = [CAT_ELEC, CAT_DAILY, CAT_INVEST, CAT_LOAN, CAT_TAX, CAT_WORK, CAT_DATE];
+
+export function sortCategories(cats: string[]): string[] {
+  const idx = (c: string) => (CATEGORY_ORDER.indexOf(c) === -1 ? 999 : CATEGORY_ORDER.indexOf(c));
+  return [...cats].sort((a, b) => idx(a) - idx(b));
+}
 
 export const tools: Tool[] = [
   ...calculators.map<Tool>((c) => ({

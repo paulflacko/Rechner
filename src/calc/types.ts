@@ -9,7 +9,7 @@ export type Inputs = Record<string, InputValue>;
 export interface CalcInput {
   key: string;
   label: string;
-  kind?: 'number' | 'select' | 'list';
+  kind?: 'number' | 'select' | 'list' | 'date' | 'time';
   /** Größe aus quantities.ts → Einheit wählbar */
   quantity?: string;
   /** Vorausgewählte Einheit (bei quantity) */
@@ -17,6 +17,7 @@ export interface CalcInput {
   /** Feste Einheit als Text (ohne quantity), z. B. "m/(Ω·mm²)" */
   fixedUnit?: string;
   options?: { value: string; label: string }[];
+  /** Vorgabe; bei kind 'date' bedeutet 'today' das heutige Datum, 'today+30' heute plus 30 Tage */
   default?: string;
   optional?: boolean;
   placeholder?: string;
@@ -29,14 +30,22 @@ export interface CalcInput {
 
 export interface CalcResult {
   label: string;
-  value: number;
+  /** Zahl (wird formatiert) oder fertiger Text */
+  value: number | string;
   unit: string;
   digits?: number;
   primary?: boolean;
 }
 
+export interface CalcTable {
+  title: string;
+  columns: { label: string; unit?: string; digits?: number }[];
+  rows: (number | string)[][];
+}
+
 export interface CalcOutput {
   results: CalcResult[];
+  table?: CalcTable;
   warnings?: string[];
   notes?: string[];
 }
@@ -71,3 +80,12 @@ export function positive(x: number, label: string): number {
   if (!(x > 0)) throw new CalcError(`„${label}“ muss größer als 0 sein.`);
   return x;
 }
+
+export function str(v: Inputs, key: string, label = key): string {
+  const x = v[key];
+  if (typeof x !== 'string' || !x.trim()) throw new CalcError(`Bitte „${label}“ eingeben.`);
+  return x;
+}
+
+/** Prozentwert (z. B. 5 für 5 %) → Faktor 0,05 */
+export const pct = (x: number) => x / 100;
