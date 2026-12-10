@@ -8,18 +8,18 @@ Legende: `[x]` erledigt · `[ ]` offen · 🚧 in Arbeit
 
 ---
 
-## v0.1 – Grundgerüst & MVP (Issue #1)
-- [ ] Projekt-Setup: Vite + TypeScript, Vitest, Ordnerstruktur
-- [ ] Automatisches Deployment auf GitHub Pages per GitHub Actions
-- [ ] PWA: Manifest, Icons, Service Worker (offline)
-- [ ] **Datengetriebene Umrechner-Engine**: Einheiten als Daten (Faktor + Offset), neue Größe = neuer Eintrag
-- [ ] **Datengetriebene Formel-Engine**: Rechner als Daten (Eingaben, Einheiten, Berechnung, Hinweise)
-- [ ] Startseite mit Kategorien, globaler Suche und Favoriten
-- [ ] Erste Umrechner: Länge, Fläche, Volumen, Masse, Zeit, Geschwindigkeit, Temperatur, Druck, Energie, Leistung, Kraft, Drehmoment, Datenmenge
-- [ ] Elektrische Umrechner: Spannung, Strom, Widerstand, Ladung/Akkukapazität (Ah ↔ Wh), Leiterquerschnitt (AWG ↔ mm²)
-- [ ] Erste Elektro-Rechner: Ohmsches Gesetz, Leistung (DC/1~/3~), Spannungsfall (1~/3~), Reihen-/Parallelschaltung von Widerständen
-- [ ] Unit-Tests mit Referenzwerten für alle Umrechnungen und Formeln
-- [ ] Dark Mode, Handy-taugliches Layout
+## v0.1 – Grundgerüst & MVP (Issue #1) ✅
+- [x] Projekt-Setup: Vite + TypeScript, Vitest, Ordnerstruktur
+- [x] Automatisches Deployment auf GitHub Pages per GitHub Actions
+- [x] PWA: Manifest, Icons, Service Worker (offline)
+- [x] **Datengetriebene Umrechner-Engine**: Einheiten als Daten (Faktor + Offset), neue Größe = neuer Eintrag
+- [x] **Datengetriebene Formel-Engine**: Rechner als Daten (Eingaben, Einheiten, Berechnung, Hinweise)
+- [x] Startseite mit Kategorien, globaler Suche und Favoriten
+- [x] Erste Umrechner: Länge, Fläche, Volumen, Masse, Zeit, Geschwindigkeit, Temperatur, Druck, Energie, Leistung, Kraft, Drehmoment, Datenmenge
+- [x] Elektrische Umrechner: Spannung, Strom, Widerstand, Ladung/Akkukapazität (C, mAh, Ah), Leiterquerschnitt (AWG ↔ mm²)
+- [x] Erste Elektro-Rechner: Ohmsches Gesetz, Leistung (DC/1~/3~), Spannungsfall (1~/3~), Reihen-/Parallelschaltung von Widerständen, Akku Ah ↔ Wh
+- [x] Unit-Tests mit Referenzwerten für alle Umrechnungen und Formeln
+- [x] Dark Mode, Handy-taugliches Layout
 
 ## v0.2 – Elektrotechnik ausbauen
 - [ ] Wechselstrom: Schein-/Wirk-/Blindleistung, cos φ, Impedanz, Resonanz
@@ -62,6 +62,7 @@ Legende: `[x]` erledigt · `[ ]` offen · 🚧 in Arbeit
 - [ ] Küche: Rezeptmengen skalieren, Garzeiten Backofen ↔ Heißluftfritteuse
 
 ## Später / Ideen
+- [ ] Linting/Formatierung (ESLint, Prettier)
 - [ ] Rechenweg anzeigen (Formel mit eingesetzten Werten)
 - [ ] Ergebnisse teilen per Link (Eingaben in der URL, nur unkritische Werte)
 - [ ] Verlauf der letzten Berechnungen
@@ -72,3 +73,4 @@ Legende: `[x]` erledigt · `[ ]` offen · 🚧 in Arbeit
 
 ## Änderungsprotokoll
 - 2026-12-10: Roadmap angelegt.
+- 2026-12-10: v0.1 umgesetzt (PR zu Issue #1): Umrechner- und Formel-Engine, 18 Größen, 5 Elektro-Rechner, Suche, Favoriten, PWA, 26 Tests.
