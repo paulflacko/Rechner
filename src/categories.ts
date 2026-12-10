@@ -7,7 +7,11 @@ export interface CategoryMeta {
 }
 
 export const categoryMeta: Record<string, CategoryMeta> = {
-  Elektrotechnik: { icon: '⚡', description: 'Ohm, Leistung, Spannungsfall, Widerstände, Akkus' },
+  Elektroinstallation: { icon: '🔧', description: 'Spannungsfall, Abschaltbedingung, Leitungslänge, Beleuchtung' },
+  'Elektrotechnik Grundlagen': { icon: '⚡', description: 'Ohm, Leistung, Drehstrom, Impedanz, Kompensation' },
+  'Elektronik & Bauteile': { icon: '🔬', description: 'Farbcode, SMD, E-Reihen, LED-Vorwiderstand, RC' },
+  'Motoren & Transformatoren': { icon: '⚙️', description: 'Motor-Nennstrom, Drehzahl, Schlupf, Trafo' },
+  'Photovoltaik & Akkus': { icon: '☀️', description: 'PV-Strang, Balkonkraftwerk, Akku-Laufzeit' },
   'Alltag & Einkaufen': { icon: '🛒', description: 'Prozent, Rabatt, Grundpreis, Dreisatz, Trinkgeld' },
   'Finanzen & Geldanlage': { icon: '📈', description: 'Sparplan, Zinseszins, Entnahme, Rendite, Aktien' },
   'Kredit & Immobilie': { icon: '🏠', description: 'Baufinanzierung, Tilgungsplan, Effektivzins, Mietrendite' },
