@@ -89,3 +89,15 @@ describe('Suche', () => {
     expect(search('Länge').some((t) => t.id === 'u/laenge')).toBe(true);
   });
 });
+
+describe('Kategorien', () => {
+  it('jede Kategorie hat ein Symbol und eine eindeutige Adresse', async () => {
+    const { categoryMeta, catSlug } = await import('../src/categories');
+    const { tools } = await import('../src/registry');
+    const cats = [...new Set(tools.map((t) => t.category))];
+    for (const c of cats) expect(categoryMeta[c], c).toBeDefined();
+    expect(new Set(cats.map(catSlug)).size).toBe(cats.length);
+    expect(catSlug('Finanzen & Geldanlage')).toBe('finanzen-geldanlage');
+    expect(catSlug('Elektrische Größen')).toBe('elektrische-groessen');
+  });
+});
