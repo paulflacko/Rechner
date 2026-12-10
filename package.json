@@ -1,0 +1,29 @@
+{
+  "name": "rechner",
+  "version": "0.1.0",
+  "description": "Umrechner, Elektro- und Kostenrechner im Browser",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "test": "vitest run"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/paulflacko/rechner.git"
+  },
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/paulflacko/rechner/issues"
+  },
+  "homepage": "https://github.com/paulflacko/rechner#readme",
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2",
+    "vite-plugin-pwa": "^2.0.0",
+    "vitest": "^5.1.2"
+  },
+  "private": true,
+  "type": "module"
+}
