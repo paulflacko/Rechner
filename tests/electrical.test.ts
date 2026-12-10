@@ -1,9 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { ohm, power, voltageDrop, resistors, battery, parseResistorList } from '../src/calc/electrical';
 import { CalcError } from '../src/calc/types';
-
-const val = (out: { results: { label: string; value: number; unit: string }[] }, unit: string, label?: string) =>
-  out.results.find((r) => r.unit === unit && (!label || r.label.includes(label)))!.value;
+import { val } from './helpers';
 
 describe('Ohmsches Gesetz', () => {
   it('U und I', () => {
@@ -68,8 +66,8 @@ describe('Widerstände', () => {
   });
   it('Reihe und parallel', () => {
     const o = resistors.compute({ list: [100, 100] });
-    expect(o.results[0].value).toBe(200);
-    expect(o.results[1].value).toBeCloseTo(50);
+    expect(val(o, 'Ω', 'Reihe')).toBe(200);
+    expect(val(o, 'Ω', 'Parallel')).toBeCloseTo(50);
   });
 });
 

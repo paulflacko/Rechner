@@ -1,10 +1,22 @@
 # Roadmap – Rechner
 
-Einheiten-Umrechner, Elektrotechnik-Rechner, Kostenrechner und Fachrechner für Handwerk und Technik. Läuft komplett im Browser (GitHub Pages, PWA, offline nutzbar).
+Einheiten-Umrechner und Rechner für Beruf und Alltag: Elektrotechnik, Finanzen & Geldanlage, Haushalt, Mobilität, Bauen, Küche, Gesundheit, Mathe, IT und mehr. Läuft komplett im Browser (GitHub Pages, PWA, offline nutzbar).
 
-> Hinweis: Die Rechner sind Hilfsmittel. Sie ersetzen keine Normen (z. B. DIN VDE) und keine Fachplanung.
+> Hinweis: Die Rechner sind Hilfsmittel. Sie ersetzen keine Normen (z. B. DIN VDE), keine Fachplanung, keine Steuer- oder Anlageberatung.
 
 Legende: `[x]` erledigt · `[ ]` offen · 🚧 in Arbeit
+
+---
+
+## Kategorien im Überblick
+
+| Bereich | Kategorien |
+|---|---|
+| Beruf & Technik | Elektrotechnik · Photovoltaik & Speicher · Metall & Mechanik · Sanitär & Heizung · Bau & Handwerk · Kfz · IT & Netzwerk · Logistik |
+| Geld | Finanzen & Geldanlage · Kredit & Immobilie · Steuern & Abgaben · Arbeit & Gehalt |
+| Alltag | Alltag & Einkaufen · Datum & Zeit · Haushalt & Energie · Mobilität & Reisen · Küche & Backen · Wohnen & Garten · Gesundheit & Sport · Familie & Freizeit |
+| Wissen | Mathematik & Geometrie · Statistik · Physik & Chemie · Foto & Medien |
+| Umrechner | Mechanik & Raum · Energie & Wärme · Elektrische Größen · Licht & Schall · Digital · Alltagsmaße (Kleidung, Schuhe, Kochen, Papier) |
 
 ---
 
@@ -21,52 +33,114 @@ Legende: `[x]` erledigt · `[ ]` offen · 🚧 in Arbeit
 - [x] Unit-Tests mit Referenzwerten für alle Umrechnungen und Formeln
 - [x] Dark Mode, Handy-taugliches Layout
 
-## v0.2 – Elektrotechnik ausbauen
-- [ ] Wechselstrom: Schein-/Wirk-/Blindleistung, cos φ, Impedanz, Resonanz
-- [ ] Drehstrom: Stern/Dreieck, Strangwerte
-- [ ] Leitungen: Mindestquerschnitt, Leitungswiderstand, max. Länge bei ΔU
-- [ ] Schutzmaßnahmen: Abschaltbedingung (Zs ↔ Sicherung/Charakteristik), Kurzschlussstrom
-- [ ] Motoren: Nennstrom, Drehzahl/Polpaare/Schlupf, Wirkungsgrad, Kompensation
-- [ ] Transformator: Übersetzung, Nennströme, uk
-- [ ] Bauteile: Widerstands-Farbcode, SMD-Code, Kondensator-Code, E-Reihen
-- [ ] LED-Vorwiderstand, Spannungsteiler, Kondensator/Spule in Reihe/parallel
-- [ ] Akkus/USV: Laufzeit, Ladezeit, Zellverschaltung
-- [ ] Photovoltaik: Strangauslegung (Voc bei Kälte), Ertragsschätzung
-- [ ] Beleuchtung: Leuchtenanzahl, lx ↔ lm
+## v0.2 – Finanzen, Geldanlage, Alltag, Datum & Zeit (Issue #3) ✅
+**Engine**
+- [x] Neue Eingabetypen: Datum, Uhrzeit
+- [x] Ergebnisse als Text (z. B. „Produkt B ist günstiger“) und als Tabelle (z. B. Tilgungsplan, Sparplan pro Jahr)
+- [x] Kategorien auf der Startseite in fester, sinnvoller Reihenfolge + Schnellnavigation (Kategorie-Chips)
 
-## v0.3 – Alle Einheiten
+**Finanzen & Geldanlage**
+- [x] Sparplan & Zinseszins (Startkapital, Sparrate, Dynamik, Kosten/TER, Inflation, Jahrestabelle)
+- [x] Sparziel: nötige Sparrate für einen Zielbetrag
+- [x] Entnahmeplan: Wie lange reicht das Geld? / Welche monatliche Entnahme ist möglich?
+- [x] Rendite p. a. (CAGR) aus Anfangs- und Endwert
+- [x] Inflation & Kaufkraft
+- [x] Verdopplungszeit (exakt und 72er-Regel)
+- [x] Aktie/ETF: Gewinn & Verlust mit Gebühren, Break-even
+- [x] Dividendenrendite
+
+**Kredit & Immobilie**
+- [x] Annuitätendarlehen: Rate, Laufzeit, Restschuld nach Zinsbindung, Sondertilgung, Tilgungsplan
+- [x] Effektivzins ↔ Nominalzins
+- [x] Mietrendite (brutto/netto) und Kaufpreisfaktor
+
+**Steuern & Abgaben**
+- [x] Abgeltungsteuer: Sparerpauschbetrag, Soli, Kirchensteuer, Teilfreistellung (Stand 2026)
+- [x] Mehrwertsteuer: brutto ↔ netto (19 %, 7 %, frei wählbar)
+
+**Alltag & Einkaufen**
+- [x] Prozentrechnung (Anteil, Prozentsatz, Veränderung, Auf-/Abschlag)
+- [x] Rabatt & Skonto
+- [x] Grundpreis-Vergleich: Welche Packung ist günstiger?
+- [x] Dreisatz (proportional / antiproportional)
+- [x] Rechnung teilen & Trinkgeld
+
+**Arbeit & Gehalt**
+- [x] Stundenlohn ↔ Monats-/Jahresgehalt
+- [x] Arbeitszeit: Beginn, Ende, Pause → Dauer und Industrieminuten
+
+**Datum & Zeit**
+- [x] Tage zwischen zwei Daten (Kalendertage, Werktage Mo–Fr, Wochen)
+- [x] Datum plus/minus Tage, Wochen, Monate
+- [x] Alter & Wochentag
+
+## v0.3 – Elektrotechnik ausbauen
+- [ ] Wechselstrom: Impedanz, Resonanz, Blindleistungskompensation
+- [ ] Drehstrom: Stern/Dreieck, Strangwerte
+- [ ] Leitungen: Mindestquerschnitt nach Spannungsfall, max. Länge bei ΔU, Leitungswiderstand
+- [ ] Schutzmaßnahmen: Abschaltbedingung (Zs ↔ Sicherung/Charakteristik), Kurzschlussstrom
+- [ ] Motoren: Nennstrom, Drehzahl/Polpaare/Schlupf, Wirkungsgrad, Anlaufstrom
+- [ ] Transformator: Übersetzung, Nennströme, uk
+- [ ] Bauteile: Widerstands-Farbcode, SMD-Code, Kondensator-Code, E-Reihen (nächster Normwert)
+- [ ] LED-Vorwiderstand, Spannungsteiler, Kondensatoren/Spulen in Reihe/parallel, RC-Zeitkonstante
+- [ ] Akkus/USV: Laufzeit, Ladezeit, Zellverschaltung
+- [ ] Beleuchtung: Leuchtenanzahl (Wirkungsgradverfahren), lx ↔ lm
+- [ ] **Photovoltaik & Speicher:** Strangauslegung (Voc bei Kälte), Ertragsschätzung, Balkonkraftwerk-Amortisation, Eigenverbrauch, Speichergröße
+
+## v0.4 – Haushalt, Energie & Mobilität
+- [ ] Stromkosten pro Gerät, Standby-Kosten, Tarifvergleich
+- [ ] Gas: m³ ↔ kWh (Brennwert, Zustandszahl), Heizöl l ↔ kWh, Pellets/Holz kg ↔ kWh
+- [ ] Heizkostenvergleich (Wärmepumpe mit JAZ, Gas, Öl, Pellets)
+- [ ] Warmwasser: Kosten fürs Duschen/Baden, Wasser erwärmen (Wasserkocher-Zeit)
+- [ ] Wasserverbrauch & -kosten
+- [ ] Nebenkosten-Umlage nach Fläche/Personen
+- [ ] Fahrtkosten & Spritverbrauch, Tankkosten, Fahrgemeinschaft teilen
+- [ ] E-Auto: Ladekosten, Ladedauer, Reichweite, Gesamtkostenvergleich mit Verbrenner/Plug-in
+- [ ] Fahrzeit & Durchschnittsgeschwindigkeit, Anhalteweg (Fahrschul-Faustformel)
+- [ ] Reifengrößen-Vergleich & Tachoabweichung
+- [ ] Reisen: Währung (Kurs eingeben), Zeitzonen-Differenz, Reisekosten pro Person
+
+## v0.5 – Alle Einheiten
 - [ ] Mechanik: Winkel, Frequenz/Drehzahl, Dichte, Beschleunigung, Durchfluss, Viskosität
 - [ ] Wärme: Wärmeleitfähigkeit, U-Wert
 - [ ] Elektrik/Magnetik: Leitwert, Kapazität, Induktivität, magn. Fluss, Flussdichte, Feldstärke, Pegel (dB, dBm, dBµV)
 - [ ] Licht & Schall: Lichtstrom, Beleuchtungsstärke, Lichtstärke, Schallpegel
-- [ ] Digital: Datenrate, Zahlensysteme (bin/oct/dec/hex)
-- [ ] Sonstiges: Kraftstoffverbrauch, Papierformate, Rohrgrößen (Zoll ↔ DN), Küchenmaße
+- [ ] Digital: Datenrate, Zahlensysteme (bin/oct/dec/hex), römische Zahlen
+- [ ] Alltagsmaße: Kraftstoffverbrauch (l/100 km ↔ mpg), Papierformate, Rohrgrößen (Zoll ↔ DN), Küchenmaße (Tasse, EL, TL, oz), Kleidergrößen und Schuhgrößen (EU/US/UK)
 - [ ] SI-Präfix-Umschalter für alle Größen
 
-## v0.4 – Kostenrechner
-- [ ] Energie: Gerätekosten, Standby, Tarifvergleich, Heizkostenvergleich
-- [ ] PV/Balkonkraftwerk/Speicher: Amortisation, Eigenverbrauch
-- [ ] Mobilität: E-Auto vs. Plug-in vs. Verbrenner (Gesamtkosten), Ladekosten, Fahrtkosten
-- [ ] Handwerk: Stundenverrechnungssatz, Angebotskalkulation, Materialaufschlag
-- [ ] Finanzen: Brutto/Netto, Prozent, Rabatt/Skonto, Zinseszins, Kredit/Tilgungsplan, Inflation, Abschreibung
-- [ ] Bau & Material: Farbe, Fliesen, Estrich, Beton, Dämmung, Tapete
-- [ ] Hobby: 3D-Druck-Kosten, Rezeptkosten pro Portion
+## v0.6 – Küche, Wohnen & Garten, Gesundheit & Sport
+- [ ] Küche: Rezeptmengen skalieren, Backform umrechnen (rund ↔ eckig), Hefe frisch ↔ trocken, Garzeiten Backofen ↔ Heißluftfritteuse, Rezeptkosten pro Portion
+- [ ] Wohnen: Wohnfläche (Räume), Wandfarbe, Tapetenrollen, Fliesen, Laminat/Parkett, Sockelleisten
+- [ ] Bau: Estrich, Beton (m³ + Säcke), Mauersteine, Dämmung, Gefälle, Treppen, Dachneigung/Sparrenlänge, Aushub
+- [ ] Garten: Pool-/Teichvolumen, Rasensaat & Dünger, Regenwassertank, Pflastersteine, Mulch/Kies/Erde in m³ und Säcken
+- [ ] Gesundheit & Sport: Lauf-Pace & Zielzeit, Herzfrequenz-Trainingszonen, BMI (mit neutraler Einordnung), Flüssigkeitsbedarf (Richtwert)
+- [ ] Familie & Freizeit: Taschengeld-/Haushaltsbudget, Kosten pro Nutzung (z. B. Abo), 3D-Druck-Kosten
 
-## v0.5 – Andere Berufe
+## v0.7 – Mathe, Statistik, Physik, IT, Foto
+- [ ] Geometrie: Flächen und Umfang (Kreis, Dreieck, Trapez …), Volumen und Oberfläche (Zylinder, Kugel, Kegel, Quader), Pythagoras, Winkelfunktionen
+- [ ] Mathe: Bruchrechnung, Potenzen/Wurzeln, quadratische Gleichung, ggT/kgV, Primfaktoren, Runden
+- [ ] Statistik: Mittelwert, Median, Modus, Standardabweichung, Spannweite
+- [ ] Physik: Dichte, kinetische/potenzielle Energie, freier Fall, Hebel, Wärmemenge (c·m·ΔT), Gasgesetz, Gewitter-Entfernung
+- [ ] IT: Subnetz-Rechner (IPv4/IPv6), Download-Dauer, Speicherbedarf Video (Bitrate), RAID-Kapazität, Passwort-Stärke (Entropie)
+- [ ] Foto & Medien: Druckgröße ↔ Pixel ↔ DPI, Seitenverhältnis, Bildschirmdiagonale ↔ Breite/Höhe
+
+## v0.8 – Andere Berufe
 - [ ] Metall: Schnittgeschwindigkeit/Drehzahl, Kernlochbohrer, Gewindetabellen, Biegeverkürzung, Profilgewichte, ISO-Passungen
 - [ ] Sanitär/Heizung: Rohrinhalt, Durchfluss/Fließgeschwindigkeit, Ausdehnungsgefäß, Heizlast (grob)
-- [ ] Bau: Gefälle, Treppen, Dachneigung/Sparrenlänge, Aushub
-- [ ] Kfz: Reifengrößen, Übersetzung
-- [ ] IT: Subnetz-Rechner (IPv4/IPv6), Download-Dauer, RAID-Kapazität
-- [ ] Logistik: Volumengewicht, Palettenrechner
-- [ ] Küche: Rezeptmengen skalieren, Garzeiten Backofen ↔ Heißluftfritteuse
+- [ ] Handwerk: Stundenverrechnungssatz, Angebotskalkulation, Materialaufschlag
+- [ ] Kfz: Übersetzung, Hubraum
+- [ ] Logistik: Volumengewicht, Palettenrechner, Ladungssicherung (grob)
 
 ## Später / Ideen
 - [ ] Linting/Formatierung (ESLint, Prettier)
 - [ ] Rechenweg anzeigen (Formel mit eingesetzten Werten)
+- [ ] Diagramme (z. B. Vermögensentwicklung beim Sparplan)
 - [ ] Ergebnisse teilen per Link (Eingaben in der URL, nur unkritische Werte)
 - [ ] Verlauf der letzten Berechnungen
 - [ ] Export als PDF (Berechnungsnachweis)
+- [ ] Live-Wechselkurse (optional, z. B. EZB-Referenzkurse)
+- [ ] Brutto-Netto-Gehaltsrechner (aufwendig: Lohnsteuer-Programmablaufplan, jährlich aktualisieren)
 - [ ] Mehrsprachigkeit (DE/EN)
 
 ---
@@ -74,3 +148,5 @@ Legende: `[x]` erledigt · `[ ]` offen · 🚧 in Arbeit
 ## Änderungsprotokoll
 - 2026-12-10: Roadmap angelegt.
 - 2026-12-10: v0.1 umgesetzt (PR zu Issue #1): Umrechner- und Formel-Engine, 18 Größen, 5 Elektro-Rechner, Suche, Favoriten, PWA, 26 Tests.
+- 2026-12-10: Roadmap um Alltags-, Geld- und Wissenskategorien erweitert und neu sortiert (v0.2 = Finanzen, Alltag, Datum & Zeit).
+- 2026-12-10: v0.2 umgesetzt (PR zu Issue #3): 23 neue Rechner in 6 neuen Kategorien, Datum-/Uhrzeit-Eingaben, Text- und Tabellenergebnisse, Kategorie-Navigation, 67 Tests.
