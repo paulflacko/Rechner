@@ -2,6 +2,7 @@ import './base.css';
 import './app.css';
 import { tools, search, sortCategories, GROUP_CALC, GROUP_UNITS, type Tool } from './registry';
 import { todayIso } from './calc/datetime';
+import { metaFor, catSlug } from './categories';
 import { findQuantity } from './units/quantities';
 import { convertAll, findUnit, toBase } from './units/convert';
 import { parseNum, fmt, fmtFixed } from './format';
@@ -98,21 +99,21 @@ function toolCard(t: Tool): HTMLElement {
   );
 }
 
-const slug = (s: string) => 'k-' + s.toLowerCase().replace(/[^a-z0-9äöüß]+/g, '-');
-
 function section(title: string, items: Tool[]): HTMLElement | null {
   if (!items.length) return null;
-  return h('section', { class: 'sec', id: slug(title) }, h('h2', {}, title), h('div', { class: 'tools' }, ...items.map(toolCard)));
+  return h('section', { class: 'sec' }, h('h2', {}, title), h('div', { class: 'tools' }, ...items.map(toolCard)));
 }
 
-function categoryNav(): HTMLElement {
-  const groups = [GROUP_CALC, GROUP_UNITS].map((g) => sortCategories([...new Set(tools.filter((t) => t.group === g).map((t) => t.category))]));
-  const chip = (c: string) => {
-    const b = h('button', { type: 'button', class: 'chip' }, c);
-    b.addEventListener('click', () => document.getElementById(slug(c))?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
-    return b;
-  };
-  return h('nav', { class: 'chips', 'aria-label': 'Kategorien' }, ...groups.flat().map(chip));
+function categoryTile(cat: string, count: number): HTMLElement {
+  const m = metaFor(cat);
+  return h(
+    'a',
+    { class: 'tile', href: `#/k/${catSlug(cat)}` },
+    h('span', { class: 'tile-icon', 'aria-hidden': 'true' }, m.icon),
+    h('span', { class: 'tile-title' }, cat),
+    m.description ? h('span', { class: 'tile-sub' }, m.description) : null,
+    h('span', { class: 'tile-count' }, `${count} ${count === 1 ? 'Werkzeug' : 'Werkzeuge'}`),
+  );
 }
 
 function renderHome(query = '') {
@@ -133,15 +134,16 @@ function renderHome(query = '') {
       list.append(found.length ? section(`${found.length} Treffer`, found)! : h('p', { class: 'hint' }, 'Nichts gefunden.'));
       return;
     }
-    list.append(categoryNav());
     const favs = tools.filter((t) => favorites.has(t.id));
     const sec = section('★ Favoriten', favs);
     if (sec) list.append(sec);
     for (const group of [GROUP_CALC, GROUP_UNITS]) {
       const inGroup = tools.filter((t) => t.group === group);
       const cats = sortCategories([...new Set(inGroup.map((t) => t.category))]);
-      list.append(h('h2', { class: 'group' }, group));
-      for (const c of cats) list.append(section(c, inGroup.filter((t) => t.category === c))!);
+      list.append(
+        h('h2', { class: 'group' }, group),
+        h('div', { class: 'tiles' }, ...cats.map((c) => categoryTile(c, inGroup.filter((t) => t.category === c).length))),
+      );
     }
   };
   input.addEventListener('input', () => {
@@ -151,6 +153,17 @@ function renderHome(query = '') {
   draw();
   app.replaceChildren(h('div', { class: 'card search-card' }, input), list);
   if (query) input.focus();
+}
+
+// ---------- Kategorie ----------
+function renderCategory(cat: string) {
+  const m = metaFor(cat);
+  const items = tools.filter((t) => t.category === cat);
+  app.replaceChildren(
+    h('a', { href: '#/', class: 'back' }, '← Alle Kategorien'),
+    h('div', { class: 'cat-head' }, h('span', { class: 'cat-icon', 'aria-hidden': 'true' }, m.icon), h('div', {}, h('h2', {}, cat), m.description ? h('p', { class: 'hint' }, m.description) : null)),
+    h('div', { class: 'tools big' }, ...items.map(toolCard)),
+  );
 }
 
 // ---------- Umrechner ----------
@@ -200,7 +213,7 @@ function renderConverter(q: Quantity) {
   draw();
 
   app.replaceChildren(
-    backLink(),
+    backLink(q.category),
     h(
       'div',
       { class: 'card' },
@@ -350,7 +363,7 @@ function renderCalculator(calc: Calculator) {
   compute();
 
   app.replaceChildren(
-    backLink(),
+    backLink(calc.category),
     h(
       'div',
       { class: 'grid2' },
@@ -374,8 +387,8 @@ function renderCalculator(calc: Calculator) {
   );
 }
 
-function backLink() {
-  return h('a', { href: '#/', class: 'back' }, '← Alle Rechner');
+function backLink(category: string) {
+  return h('a', { href: `#/k/${catSlug(category)}`, class: 'back' }, `← ${category}`);
 }
 
 // ---------- Routing ----------
@@ -383,8 +396,12 @@ function route() {
   const hash = location.hash.replace(/^#\/?/, '');
   const [path, qs] = hash.split('?');
   const tool = tools.find((t) => t.id === path);
+  const cat = path.startsWith('k/') ? [...new Set(tools.map((t) => t.category))].find((c) => catSlug(c) === path.slice(2)) : undefined;
   window.scrollTo(0, 0);
-  if (tool?.kind === 'unit') {
+  if (cat) {
+    document.title = `${cat} – Rechner`;
+    renderCategory(cat);
+  } else if (tool?.kind === 'unit') {
     document.title = `${tool.label} umrechnen – Rechner`;
     renderConverter(tool.quantity);
   } else if (tool?.kind === 'calc') {

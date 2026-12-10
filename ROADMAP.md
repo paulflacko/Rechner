@@ -75,6 +75,7 @@ Legende: `[x]` erledigt · `[ ]` offen · 🚧 in Arbeit
 - [x] Alter & Wochentag
 
 ## v0.3 – Elektrotechnik ausbauen
+- [x] Startseite mit großen Kategorie-Kacheln, eigene Seite je Kategorie, „Zurück“ führt zur Kategorie
 - [ ] Wechselstrom: Impedanz, Resonanz, Blindleistungskompensation
 - [ ] Drehstrom: Stern/Dreieck, Strangwerte
 - [ ] Leitungen: Mindestquerschnitt nach Spannungsfall, max. Länge bei ΔU, Leitungswiderstand
@@ -150,3 +151,4 @@ Legende: `[x]` erledigt · `[ ]` offen · 🚧 in Arbeit
 - 2026-12-10: v0.1 umgesetzt (PR zu Issue #1): Umrechner- und Formel-Engine, 18 Größen, 5 Elektro-Rechner, Suche, Favoriten, PWA, 26 Tests.
 - 2026-12-10: Roadmap um Alltags-, Geld- und Wissenskategorien erweitert und neu sortiert (v0.2 = Finanzen, Alltag, Datum & Zeit).
 - 2026-12-10: v0.2 umgesetzt (PR zu Issue #3): 23 neue Rechner in 6 neuen Kategorien, Datum-/Uhrzeit-Eingaben, Text- und Tabellenergebnisse, Kategorie-Navigation, 67 Tests.
+- 2026-12-10: Startseite auf große Kategorie-Kacheln umgestellt (Kategorie → Werkzeuge → zurück).
